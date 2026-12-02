@@ -1,0 +1,28 @@
+version: 2
+
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    commit-message:
+      prefix: ci
+      include: scope
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: uv
+    directory: /
+    commit-message:
+      prefix: build
+      include: scope
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+    groups:
+      python:
+        patterns: ["*"]
