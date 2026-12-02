@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  UV_VERSION: "0.13.10"
+  TWINE_VERSION: "7.0.0"
+
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d  # v10.4.0
+        with:
+          version: ${{ env.UV_VERSION }}
+          enable-cache: true
+      - name: Build the wheel and the sdist
+        run: uv build
+      - name: Install each distribution and import it (oldest supported Python)
+        run: |
+          expected="$(uv version --short)"
+          for dist in dist/*.whl dist/*.tar.gz; do
+            venv="$RUNNER_TEMP/venv-$(basename "$dist")"
+            uv venv --python 3.10 "$venv"
+            uv pip install --python "$venv" "$dist"
+            got="$("$venv/bin/python" -c "import runbell; print(runbell.__version__)")"
+            echo "$dist -> $got"
+            if [ "$got" != "$expected" ]; then
+              echo "::error::$dist reports version $got, pyproject.toml says $expected"
+              exit 1
+            fi
+          done
+      - name: Check the metadata and the README rendering
+        run: uvx "twine==$TWINE_VERSION" check --strict dist/*
