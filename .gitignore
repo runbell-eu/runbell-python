@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# uv
+.venv/
+build/
+dist/
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
