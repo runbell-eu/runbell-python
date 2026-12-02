@@ -10,8 +10,8 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
-authors = [{ name = "RData Consulting", email = "contact@runbell.eu" }]
-maintainers = [{ name = "RData Consulting", email = "contact@runbell.eu" }]
+authors = [{ name = "Runbell", email = "contact@runbell.eu" }]
+maintainers = [{ name = "Runbell", email = "contact@runbell.eu" }]
 keywords = ["cron", "monitoring", "heartbeat", "data pipeline", "etl"]
 classifiers = [
     "Development Status :: 1 - Planning",
